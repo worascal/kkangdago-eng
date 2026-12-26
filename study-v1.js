@@ -415,7 +415,7 @@ function nextProblem(){
   $("qLabel").textContent=p.label;
   var qt=$("qText");
   qt.textContent=p.text;
-  qt.className="q-text"+(p.text.length>26?" long":"");
+  qt.className="q-text"+(p.text.length>95?" xxlong":p.text.length>55?" xlong":p.text.length>26?" long":"");
   $("qSub").textContent=p.sub||"";
   $("speakBtn").style.display=(p.say && "speechSynthesis" in window)?"":"none";
   $("fbMsg").textContent=""; $("fbMsg").className="msg";
