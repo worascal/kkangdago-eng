@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#fffaf1" />
-<script>/* kk-time-theme 2026-12-27: 07~19시 라이트, 그 외 다크 (기기 다크모드 무관, 로컬 시각 기준) */
-(function(){var L='#fffaf1',D='#141b2c';function apply(){var h=new Date().getHours(),t=(h>=7&&h<19)?'light':'dark',d=document.documentElement;if(d.getAttribute('data-kk-theme')!==t)d.setAttribute('data-kk-theme',t);d.style.colorScheme=t;d.style.backgroundColor=(t==='dark'?D:L);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',t==='dark'?D:L);}apply();setInterval(apply,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();});})();
-</script>
 <title>초등 영어 단어 퀴즈 | 학년별 영어 게임 – 깡다고</title>
 <meta name="description" content="초등 1~6학년 학기별 영어 단어 퀴즈예요. 알파벳·단어 뜻·문장 빈칸·기초 문법을 무료 영어 게임으로 풀고 랭킹에 도전하세요." />
 <link rel="canonical" href="https://eng.kkangdago.com/" />
@@ -20,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/study-v1.css?v=time-theme-20261227a">
+<link rel="stylesheet" href="/study-v1.css?v=light-cream-score100-20261227a">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2869718539906266" crossorigin="anonymous"></script>
 <!-- 깡다고 방문 통계: Google Analytics 4 / Naver Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q97TRX9844"></script>
@@ -119,6 +116,11 @@
  ]
 }
 </script>
+<style>/* kk-light-cream 2026-12-27: 시간대별 다크모드 취소, 항상 밝은 크림 배경 */
+:root{color-scheme:light;--bg:#fffaf1}
+html{background:#fffaf1}
+body{background-color:#fffaf1}
+</style>
 </head>
 <body class="eng"><header><div class="bar"><a class="brand kk-logo" href="https://www.kkangdago.com/" aria-label="깡다고 홈"><span class="identity" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 122" fill="currentColor" aria-hidden="true">
 <path d="M104 31C108 13 84 10 66 14C33 19 8 45 4 73C0 102 26 110 56 99C81 90 102 69 100 48C99 41 93 39 84 40L61 45C48 48 44 66 57 65L70 62C60 81 27 84 37 60C44 43 61 36 74 39C90 43 101 40 104 31Z"/>
@@ -134,8 +136,8 @@
 
 <div id="levels" aria-live="polite"><table><colgroup><col style="width:90px"></colgroup><colgroup><col><col style="width:var(--w)"></colgroup><colgroup><col><col style="width:var(--w)"></colgroup><thead><tr><th rowspan="2" scope="col">학년</th><th colspan="2" scope="colgroup">1학기</th><th colspan="2" scope="colgroup">2학기</th></tr><tr><th>학습 내용</th><th>도전</th><th>학습 내용</th><th>도전</th></tr></thead><tbody><tr><th scope="row">1학년</th><td colspan="2"><div class="termHead"><b>1학기</b><a class="learn" href="/guide/1-1.html" aria-label="1학년 1학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>알파벳 짝</span><button class="challenge" aria-label="1학년 1학기 알파벳 짝 도전하기" data-term="0" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>색깔 단어</span><button class="challenge" aria-label="1학년 1학기 색깔 단어 도전하기" data-term="0" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>인사말</span><button class="challenge" aria-label="1학년 1학기 인사말 도전하기" data-term="0" data-unit="2">도전하기 →</button></div></td><td colspan="2"><div class="termHead"><b>2학기</b><a class="learn" href="/guide/1-2.html" aria-label="1학년 2학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>알파벳 짝</span><button class="challenge" aria-label="1학년 2학기 알파벳 짝 도전하기" data-term="1" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>동물 단어</span><button class="challenge" aria-label="1학년 2학기 동물 단어 도전하기" data-term="1" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>숫자 단어</span><button class="challenge" aria-label="1학년 2학기 숫자 단어 도전하기" data-term="1" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>인사말</span><button class="challenge" aria-label="1학년 2학기 인사말 도전하기" data-term="1" data-unit="3">도전하기 →</button></div></td></tr></tbody><tbody><tr><th scope="row">2학년</th><td colspan="2"><div class="termHead"><b>1학기</b><a class="learn" href="/guide/2-1.html" aria-label="2학년 1학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>과일 단어</span><button class="challenge" aria-label="2학년 1학기 과일 단어 도전하기" data-term="2" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>몸 단어</span><button class="challenge" aria-label="2학년 1학기 몸 단어 도전하기" data-term="2" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>학용품 단어</span><button class="challenge" aria-label="2학년 1학기 학용품 단어 도전하기" data-term="2" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>인사말</span><button class="challenge" aria-label="2학년 1학기 인사말 도전하기" data-term="2" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>단어 뜻</span><button class="challenge" aria-label="2학년 1학기 단어 뜻 도전하기" data-term="2" data-unit="4">도전하기 →</button></div></td><td colspan="2"><div class="termHead"><b>2학기</b><a class="learn" href="/guide/2-2.html" aria-label="2학년 2학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>동작 단어</span><button class="challenge" aria-label="2학년 2학기 동작 단어 도전하기" data-term="3" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>장소 단어</span><button class="challenge" aria-label="2학년 2학기 장소 단어 도전하기" data-term="3" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>표현 단어</span><button class="challenge" aria-label="2학년 2학기 표현 단어 도전하기" data-term="3" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>문장 뜻</span><button class="challenge" aria-label="2학년 2학기 문장 뜻 도전하기" data-term="3" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>교실 영어</span><button class="challenge" aria-label="2학년 2학기 교실 영어 도전하기" data-term="3" data-unit="4">도전하기 →</button></div></td></tr></tbody><tbody><tr><th scope="row">3학년</th><td colspan="2"><div class="termHead"><b>1학기</b><a class="learn" href="/guide/3-1.html" aria-label="3학년 1학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>요일 단어</span><button class="challenge" aria-label="3학년 1학기 요일 단어 도전하기" data-term="4" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>날씨 단어</span><button class="challenge" aria-label="3학년 1학기 날씨 단어 도전하기" data-term="4" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>숫자 단어</span><button class="challenge" aria-label="3학년 1학기 숫자 단어 도전하기" data-term="4" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>인사 표현</span><button class="challenge" aria-label="3학년 1학기 인사 표현 도전하기" data-term="4" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>자기소개</span><button class="challenge" aria-label="3학년 1학기 자기소개 도전하기" data-term="4" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>빈칸 채우기</span><button class="challenge" aria-label="3학년 1학기 빈칸 채우기 도전하기" data-term="4" data-unit="5">도전하기 →</button></div></td><td colspan="2"><div class="termHead"><b>2학기</b><a class="learn" href="/guide/3-2.html" aria-label="3학년 2학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>가족 단어</span><button class="challenge" aria-label="3학년 2학기 가족 단어 도전하기" data-term="5" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>음식 단어</span><button class="challenge" aria-label="3학년 2학기 음식 단어 도전하기" data-term="5" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>빈칸 채우기</span><button class="challenge" aria-label="3학년 2학기 빈칸 채우기 도전하기" data-term="5" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>문장 순서</span><button class="challenge" aria-label="3학년 2학기 문장 순서 도전하기" data-term="5" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>가족 소개</span><button class="challenge" aria-label="3학년 2학기 가족 소개 도전하기" data-term="5" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>표현 뜻</span><button class="challenge" aria-label="3학년 2학기 표현 뜻 도전하기" data-term="5" data-unit="5">도전하기 →</button></div></td></tr></tbody><tbody><tr><th scope="row">4학년</th><td colspan="2"><div class="termHead"><b>1학기</b><a class="learn" href="/guide/4-1.html" aria-label="4학년 1학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>과목 단어</span><button class="challenge" aria-label="4학년 1학기 과목 단어 도전하기" data-term="6" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>장소 단어</span><button class="challenge" aria-label="4학년 1학기 장소 단어 도전하기" data-term="6" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>시간 표현</span><button class="challenge" aria-label="4학년 1학기 시간 표현 도전하기" data-term="6" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>빈칸 채우기</span><button class="challenge" aria-label="4학년 1학기 빈칸 채우기 도전하기" data-term="6" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>위치 표현</span><button class="challenge" aria-label="4학년 1학기 위치 표현 도전하기" data-term="6" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>날씨 표현</span><button class="challenge" aria-label="4학년 1학기 날씨 표현 도전하기" data-term="6" data-unit="5">도전하기 →</button></div><div class="unit"><span><small>07</small>요일 표현</span><button class="challenge" aria-label="4학년 1학기 요일 표현 도전하기" data-term="6" data-unit="6">도전하기 →</button></div><div class="unit"><span><small>08</small>표현 뜻</span><button class="challenge" aria-label="4학년 1학기 표현 뜻 도전하기" data-term="6" data-unit="7">도전하기 →</button></div><div class="unit"><span><small>09</small>문장 순서</span><button class="challenge" aria-label="4학년 1학기 문장 순서 도전하기" data-term="6" data-unit="8">도전하기 →</button></div></td><td colspan="2"><div class="termHead"><b>2학기</b><a class="learn" href="/guide/4-2.html" aria-label="4학년 2학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>일과 표현</span><button class="challenge" aria-label="4학년 2학기 일과 표현 도전하기" data-term="7" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>취미 단어</span><button class="challenge" aria-label="4학년 2학기 취미 단어 도전하기" data-term="7" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>can 표현</span><button class="challenge" aria-label="4학년 2학기 can 표현 도전하기" data-term="7" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>빈칸 채우기</span><button class="challenge" aria-label="4학년 2학기 빈칸 채우기 도전하기" data-term="7" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>제안 표현</span><button class="challenge" aria-label="4학년 2학기 제안 표현 도전하기" data-term="7" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>표현 뜻</span><button class="challenge" aria-label="4학년 2학기 표현 뜻 도전하기" data-term="7" data-unit="5">도전하기 →</button></div><div class="unit"><span><small>07</small>문장 순서</span><button class="challenge" aria-label="4학년 2학기 문장 순서 도전하기" data-term="7" data-unit="6">도전하기 →</button></div></td></tr></tbody><tbody><tr><th scope="row">5학년</th><td colspan="2"><div class="termHead"><b>1학기</b><a class="learn" href="/guide/5-1.html" aria-label="5학년 1학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>직업 단어</span><button class="challenge" aria-label="5학년 1학기 직업 단어 도전하기" data-term="8" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>과거형</span><button class="challenge" aria-label="5학년 1학기 과거형 도전하기" data-term="8" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>빈칸 채우기</span><button class="challenge" aria-label="5학년 1학기 빈칸 채우기 도전하기" data-term="8" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>문장 순서</span><button class="challenge" aria-label="5학년 1학기 문장 순서 도전하기" data-term="8" data-unit="3">도전하기 →</button></div></td><td colspan="2"><div class="termHead"><b>2학기</b><a class="learn" href="/guide/5-2.html" aria-label="5학년 2학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>기분 단어</span><button class="challenge" aria-label="5학년 2학기 기분 단어 도전하기" data-term="9" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>과거 표현</span><button class="challenge" aria-label="5학년 2학기 과거 표현 도전하기" data-term="9" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>빈칸 채우기</span><button class="challenge" aria-label="5학년 2학기 빈칸 채우기 도전하기" data-term="9" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>과거형</span><button class="challenge" aria-label="5학년 2학기 과거형 도전하기" data-term="9" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>문장 뜻</span><button class="challenge" aria-label="5학년 2학기 문장 뜻 도전하기" data-term="9" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>문장 순서</span><button class="challenge" aria-label="5학년 2학기 문장 순서 도전하기" data-term="9" data-unit="5">도전하기 →</button></div></td></tr></tbody><tbody><tr><th scope="row">6학년</th><td colspan="2"><div class="termHead"><b>1학기</b><a class="learn" href="/guide/6-1.html" aria-label="6학년 1학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>자연 단어</span><button class="challenge" aria-label="6학년 1학기 자연 단어 도전하기" data-term="10" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>비교급</span><button class="challenge" aria-label="6학년 1학기 비교급 도전하기" data-term="10" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>최상급</span><button class="challenge" aria-label="6학년 1학기 최상급 도전하기" data-term="10" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>빈칸 채우기</span><button class="challenge" aria-label="6학년 1학기 빈칸 채우기 도전하기" data-term="10" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>미래 표현</span><button class="challenge" aria-label="6학년 1학기 미래 표현 도전하기" data-term="10" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>문장 순서</span><button class="challenge" aria-label="6학년 1학기 문장 순서 도전하기" data-term="10" data-unit="5">도전하기 →</button></div></td><td colspan="2"><div class="termHead"><b>2학기</b><a class="learn" href="/guide/6-2.html" aria-label="6학년 2학기 학습 상세 안내">학습 상세 안내 →</a></div><div class="unit"><span><small>01</small>be동사</span><button class="challenge" aria-label="6학년 2학기 be동사 도전하기" data-term="11" data-unit="0">도전하기 →</button></div><div class="unit"><span><small>02</small>동사 모양</span><button class="challenge" aria-label="6학년 2학기 동사 모양 도전하기" data-term="11" data-unit="1">도전하기 →</button></div><div class="unit"><span><small>03</small>부정문</span><button class="challenge" aria-label="6학년 2학기 부정문 도전하기" data-term="11" data-unit="2">도전하기 →</button></div><div class="unit"><span><small>04</small>의문문</span><button class="challenge" aria-label="6학년 2학기 의문문 도전하기" data-term="11" data-unit="3">도전하기 →</button></div><div class="unit"><span><small>05</small>빈칸 채우기</span><button class="challenge" aria-label="6학년 2학기 빈칸 채우기 도전하기" data-term="11" data-unit="4">도전하기 →</button></div><div class="unit"><span><small>06</small>전치사</span><button class="challenge" aria-label="6학년 2학기 전치사 도전하기" data-term="11" data-unit="5">도전하기 →</button></div><div class="unit"><span><small>07</small>의문사</span><button class="challenge" aria-label="6학년 2학기 의문사 도전하기" data-term="11" data-unit="6">도전하기 →</button></div><div class="unit"><span><small>08</small>소유격</span><button class="challenge" aria-label="6학년 2학기 소유격 도전하기" data-term="11" data-unit="7">도전하기 →</button></div><div class="unit"><span><small>09</small>문장 순서</span><button class="challenge" aria-label="6학년 2학기 문장 순서 도전하기" data-term="11" data-unit="8">도전하기 →</button></div></td></tr></tbody></table></div><div class="rules">
         <span class="rule"><span class="dot"></span>한 문제 30~45초</span>
-        <span class="rule"><span class="dot"></span>10문제 연속 맞히면 성공</span>
-        <span class="rule"><span class="dot"></span>틀리면 연속 기록 초기화</span>
+        <span class="rule"><span class="dot"></span>10문제 풀면 한 판 완료 · 100점 만점</span>
+        <span class="rule"><span class="dot"></span>틀려도 계속 이어져요</span>
       </div>
 
     <section class="guide">
@@ -149,7 +151,7 @@
         </div>
         <div class="tip">
           <h3>짧게, 매일</h3>
-          <p>한 번에 오래 외우는 것보다 하루 10문제씩 꾸준히 푸는 쪽이 단어가 잘 쌓여요. 10연속 도전이 딱 그 분량이에요.</p>
+          <p>한 번에 오래 외우는 것보다 하루 10문제씩 꾸준히 푸는 쪽이 단어가 잘 쌓여요. 10문제 한 판이 딱 그 분량이에요.</p>
         </div>
         <div class="tip">
           <h3>틀린 단어는 힌트로</h3>
@@ -177,7 +179,7 @@
     <div class="stats">
       <div class="stat"><div class="k">점수</div><div class="v" id="scoreV">0</div></div>
       <div class="stat">
-        <div class="k">연속 정답 <span id="streakV">0</span> / 10</div>
+        <div class="k">푼 문제 <span id="streakV">0</span> / 10</div>
         <div class="streak-dots" id="streakDots"></div>
       </div>
       <div class="stat"><div class="k">맞힌 문제</div><div class="v" id="correctV">0</div></div>
@@ -210,7 +212,7 @@
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
   <div class="celebrate">
     <div class="trophy" aria-hidden="true">🏆</div>
-    <h2 id="celebTitle">10연속 성공!</h2>
+    <h2 id="celebTitle">한 판 완료!</h2>
     <p id="celebText"></p>
     <div class="row">
       <button class="again" id="againBtn" type="button">계속 도전하기</button>
@@ -225,7 +227,7 @@
 
 
 <footer><a href="/">깡다고 영어</a> · <a href="https://www.kkangdago.com/">전체 과목</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
-<script src="/study-v1.js?v=privacy-20261227a"></script>
+<script src="/study-v1.js?v=score100-20261227a"></script>
 <!-- 깡코인 적립 (2026-12-27) -->
 <style>
 .kk-coin-chip{display:inline-flex;align-items:center;gap:4px;background:#fff3cf;color:#8a5a00;border-radius:40px;padding:3px 12px;font-size:14px;font-weight:800}
@@ -249,13 +251,6 @@
 .coin-box .coin-save{width:100%;margin-top:18px;background:#f5b301;color:#5c3d00;border:0;border-radius:50px;padding:14px;font:900 18px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .coin-box .coin-exchange{width:100%;margin-top:10px;background:#1249dc;color:#fff;border:0;border-radius:50px;padding:14px;font:900 18px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .coin-box .coin-cancel{width:100%;margin-top:6px;background:none;border:0;padding:10px;font-weight:800;color:#6b7889;cursor:pointer;font-size:15px}
-/* kk-time-theme: 기존 기기 다크 규칙을 시간 기준 밤 테마로 변환 */
-html[data-kk-theme="dark"] .coin-card{background:linear-gradient(140deg,#3a2f10,#4a3a12);color:#ffe9a8}
-html[data-kk-theme="dark"] .coin-bal{color:#ffd244}
-html[data-kk-theme="dark"] .coin-goal{color:#f0d48a}
-html[data-kk-theme="dark"] .coin-note{color:#c9ab5e}
-html[data-kk-theme="dark"] .coin-box{background:#1b2748;color:#fff9e7}
-html[data-kk-theme="dark"] .coin-box input{background:#243258;color:#fff9e7;border-color:#3a4a7d}
 </style>
 <script>
 (function(){
@@ -377,5 +372,6 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
+<!-- kk-score100 2026-12-27: 10문제 한 판 100점 만점 -->
 </body>
 </html>
