@@ -1060,13 +1060,13 @@ function onCorrect(){
   state.streak++;
   if(window.kkCoinEarn)window.kkCoinEarn(1+(state.streak%3===0?2:0)+(state.total>=10&&state.correct>=10?10:0));
   state.bestStreak=Math.max(state.bestStreak,state.streak);
-  var gained=10; var extra=state.streak%3===0?" 3연속 보너스 코인 +2개!":"";
+  var ratio=state.timeLimit===0?0:Math.max(0,Math.min(1,(state.deadline-Date.now())/((state.effLimit||state.timeLimit)*1000)));var speedBonus=Math.round(900*ratio*ratio);var streakBonus=(state.streak-1)*10;var gained=100+speedBonus+streakBonus;/*kk-bigscore*/ var extra=state.streak%3===0?" 3연속 보너스 코인 +2개!":"";if(state.streak%3===0&&state.streak<10){gained+=50;extra+=" 3연속 보너스 +50점!";}
   state.score+=gained;
   updateStats();
   soundGood();
   var card=$("qCard"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
   var praise=pick(["정답이에요!","맞혔어요!","완벽해요!","그렇죠!","멋져요!"]);
-  $("fbMsg").textContent=praise+" +10점 · 지금 "+state.score+"점 / 100점";
+  $("fbMsg").textContent=praise+" +"+gained+"점 (기본 100 + 속도 보너스 "+speedBonus+(streakBonus?" + 연속 "+streakBonus:"")+") · 지금 "+state.score+"점";
   $("fbMsg").className="msg good";
   $("fbDetail").innerHTML=state.total>=10?"10문제 완료!":("연속 <b>"+state.streak+"문제</b>째 맞히는 중이에요."+extra);
   $("hintBtn").style.display="none"; $("hintText").textContent="";
@@ -1095,7 +1095,7 @@ function onTimeout(){
 }
 function celebrate(){
   soundWin();
-  $("celebText").innerHTML=(state.correct>=10?'<span class="meme-big">줴줴이야~</span>':'')+state.level.id+" 단계 10문제 중 <b>"+state.correct+"문제</b> 맞혔어요.<br />점수는 <b>"+state.score+"점</b> / 100점이에요.";
+  $("celebText").innerHTML=(state.correct>=10?'<span class="meme-big">줴줴이야~</span>':'')+state.level.id+" 단계 10문제 중 <b>"+state.correct+"문제</b> 맞혔어요.<br />점수는 <b>"+state.score+"점</b>이에요.";
   $("overlay").classList.add("on");
   var colors=["#ff6b5e","#ffc93c","#2ec4a6","#3a86ff","#e5488c"];
   for(var i=0;i<60;i++){
@@ -1261,7 +1261,7 @@ function fetchTop(){
   var key=kkTopKeyFor(), levelId=state.level.id, unitName=kkUnitName();
   var base="subject=eq."+KK_SUBJECT+"&level=eq."+encodeURIComponent(state.level.id)
     +"&unit=eq."+encodeURIComponent(kkUnitName())+kkGradeFilterFor(state.level);
-  return sbFetch("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc,updated_at.asc&limit=1")
+  return sbFetch("scores?select=nickname,score&"+base+"&order=score.desc,streak.desc,updated_at.asc&limit=1")
     .then(function(r){ return r.ok?r.json():Promise.reject(new Error("top")); })
     .then(function(rows){
       if(kkTopKeyFor()!==key) return;
@@ -1274,7 +1274,7 @@ function fetchTop(){
     .catch(function(){ if(kkTopKeyFor()===key){ kkTop={error:true}; kkTopKey=key; renderBanner(); } });
 }
 function kkMyBestFor(levelId,unitName){
-  var k=(KK_SUBJECT==="math"?"kk-best100-math-":"kk-best100-"+KK_SUBJECT+"-")+levelId+"-"+unitName;
+  var k=(KK_SUBJECT==="math"?"kk-best-math-":"kk-best-"+KK_SUBJECT+"-")+levelId+"-"+unitName;
   try{ return Number(localStorage.getItem(k))||0; }catch(e){ return 0; }
 }
 function kkPaintUnitRanks(){
@@ -1311,7 +1311,7 @@ function kkLoadUnitTops(){
   var gen=++kkUnitTopsGen;
   LEVELS.forEach(function(lv){
     var base="subject=eq."+KK_SUBJECT+"&level=eq."+encodeURIComponent(lv.id)+kkGradeFilterFor(lv);
-    sbFetch("scores?select=unit,nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc&limit=100")
+    sbFetch("scores?select=unit,nickname,score&"+base+"&order=score.desc,streak.desc&limit=100")
       .then(function(r){ return r.ok?r.json():[]; })
       .then(function(rows){
         if(gen!==kkUnitTopsGen) return;
@@ -1369,9 +1369,9 @@ function fetchRank(){
   var base="subject=eq."+KK_SUBJECT+"&level=eq."+encodeURIComponent(state.level.id)+"&unit=eq."+encodeURIComponent(kkUnit());
   if(r) base+="&player_grade="+(r[0]===r[1]?"eq."+r[0]:"in.("+r[0]+","+r[1]+")");
   return Promise.all([
-    sbCount(base+"&score=lte.100&updated_at=gte.2026-12-27&score=gt."+state.bestScore),
+    sbCount(base+"&score=gt."+state.bestScore),
     sbCount(base),
-    sbFetch("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&score=gt."+state.bestScore+"&order=score.asc&limit=1")
+    sbFetch("scores?select=nickname,score&"+base+"&score=gt."+state.bestScore+"&order=score.asc&limit=1")
       .then(function(res){ return res.ok?res.json():[]; })
   ]).then(function(res){
     if(kkRankKey()!==key) return;
@@ -1503,7 +1503,7 @@ var kkFromHistory=false;
     if(!kkFromHistory) history.pushState({kkGame:true,level:id,unit:unit?unit.name:""},"","#"+id);
     kkFromHistory=false;
     origStart(id,unit);
-    state.bestKey="kk-best100-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
+    state.bestKey="kk-best-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
     try{ state.bestScore=Number(localStorage.getItem(state.bestKey))||0; }catch(e){ state.bestScore=0; }
     state.rank=null; state.rankKey=""; kkTop=null; kkTopKey="";
     updateStats();
@@ -1591,4 +1591,4 @@ var kkFromHistory=false;
   }
 })();
 
-/* kk-score100 2026-12-27 */
+/* kk-bigscore 2026-12-27 */
