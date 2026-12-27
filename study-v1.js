@@ -916,6 +916,12 @@ function speak(text){
 }
 
 /* ================= game flow ================= */
+/* 퀴즈 스크롤 잠금: 게임 화면이 열려 있는 동안 배경 스크롤 고정 */
+function kkSetScrollLock(on){
+  document.documentElement.classList.toggle("kk-scroll-lock",!!on);
+  document.body.classList.toggle("kk-scroll-lock",!!on);
+  if(on){ var g=$("game"); if(g) g.scrollTop=0; }
+}
 function startLevel(id,unit){
   state.level={...LEVELS.find(l=>l.id===id),topics:unit.name,gens:unit.gens};
   state.pool=buildPool(state.level).filter(q=>q.label===unit.name);
@@ -928,6 +934,7 @@ function startLevel(id,unit){
   document.documentElement.style.setProperty("--c",state.level.color);
   $("qLabel").style.background=state.level.color;
   window.scrollTo(0,0);
+  kkSetScrollLock(true);
   updateStats();
   nextProblem();
 }
@@ -936,6 +943,7 @@ function goHome(){
   if("speechSynthesis" in window) window.speechSynthesis.cancel();
   $("overlay").classList.remove("on");
   $("game").classList.remove("on");
+  kkSetScrollLock(false);
   $("home").style.display="";
   window.scrollTo(0,0);
 }
