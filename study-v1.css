@@ -469,3 +469,19 @@ body.kk-scroll-lock #game.on{max-height:calc(100vh - 116px);max-height:calc(100d
 :root{color-scheme:light;--bg:#fffaf1}
 html{background:#fffaf1}
 body{background-color:#fffaf1}
+
+/* kk-eng-dialogue-lines: 대화 문제 한 줄씩 (A 질문 / B 대답 / 안내) */
+.q-text.dlg{text-align:left;display:block;max-width:100%;font-size:clamp(21px,5.6vw,30px)}
+.q-text.dlg.long{font-size:clamp(18px,4.9vw,26px)}
+.q-text.dlg.xlong{font-size:clamp(16px,4.4vw,23px)}
+.q-text.dlg .dlg-line{display:block;line-height:1.45;text-wrap:balance;word-break:keep-all}
+.q-text.dlg .dlg-line+.dlg-line{margin-top:6px}
+.q-text.dlg .dlg-who{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--c,#3a86ff);color:#fff;font-size:.62em;margin-right:.35em;vertical-align:.12em}
+.q-text.dlg .dlg-who.b{background:#ff9f1c}
+.q-text.dlg .dlg-blank{display:inline-block;width:min(11em,68%);border-bottom:.12em solid var(--sub);color:transparent;line-height:.9}
+.q-text.dlg .dlg-guide{display:block;margin-top:8px;font-size:.52em;font-weight:700;color:var(--sub);line-height:1.5;word-break:keep-all}
+@media(max-width:760px){
+  .q-text.dlg{font-size:clamp(20px,5.6vw,26px)!important;line-height:1.4!important}
+  .q-text.dlg.long{font-size:clamp(17px,4.9vw,22px)!important}
+  .q-text.dlg.xlong{font-size:clamp(15px,4.3vw,19px)!important}
+}

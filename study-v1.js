@@ -682,8 +682,20 @@ function nextProblem(){
   state.locked=false;
   $("qLabel").textContent=p.label;
   var qt=$("qText");
-  qt.textContent=p.text;
-  qt.className="q-text"+(p.text.length>95?" xxlong":p.text.length>55?" xlong":p.text.length>26?" long":"");
+  /* kk-eng-dialogue-lines: A: 질문 / B: 대답 빈칸 / (한국어 안내) 한 줄씩 */
+  var dm=p.text.match(/^A:\s*(.+?)\s+B:\s*(.+?)\s*(\(.+\))?$/);
+  if(dm&&(dm[1]==="___"||dm[2]==="___")){
+    var esc=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");};
+    var line=function(who,body){return '<span class="dlg-line"><b class="dlg-who'+(who==="B"?" b":"")+'">'+who+'</b>'
+      +(body==="___"?'<span class="dlg-blank">___</span>':esc(body))+'</span>';};
+    qt.innerHTML=line("A",dm[1])+line("B",dm[2])
+      +(dm[3]?'<span class="dlg-guide">'+esc(dm[3])+'</span>':"");
+    var dlgLen=Math.max(dm[1].length,dm[2].length);
+    qt.className="q-text dlg"+(dlgLen>38?" xlong":dlgLen>24?" long":"");
+  }else{
+    qt.textContent=p.text;
+    qt.className="q-text"+(p.text.length>95?" xxlong":p.text.length>55?" xlong":p.text.length>26?" long":"");
+  }
   $("qSub").textContent=p.sub||"";
   $("speakBtn").style.display=(p.say && "speechSynthesis" in window)?"":"none";
   $("fbMsg").textContent=""; $("fbMsg").className="msg";
