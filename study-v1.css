@@ -485,3 +485,11 @@ body{background-color:#fffaf1}
   .q-text.dlg.long{font-size:clamp(17px,4.9vw,22px)!important}
   .q-text.dlg.xlong{font-size:clamp(15px,4.3vw,19px)!important}
 }
+
+/* kk-eng-sentence-only: 지시문 없이 문장만 크게, 한 줄 우선 */
+.q-text.sent{white-space:nowrap;text-wrap:nowrap;line-height:1.35}
+.q-text.sent.wrap{white-space:normal;text-wrap:balance;word-break:keep-all;line-height:1.45}
+@media(max-width:760px){
+  .q-text.sent{line-height:1.35!important}
+  .q-text.sent.wrap{line-height:1.45!important}
+}
