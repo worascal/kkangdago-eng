@@ -969,13 +969,13 @@ function kkUnitName(){ return (typeof kkUnit==="function")?kkUnit():(state.level
 function kkLevelGrade(lv){ return lv?(lv.grade||parseInt(lv.id,10)||0):0; }
 function kkTopGradeFor(lv){ var mine=kkGrade(); return mine?mine:kkLevelGrade(lv); }
 function kkGradeName(g){ return g===7?"성인":g+"학년"; }
-function kkTopLabelFor(lv){ return "전체 1위"; }
+function kkTopLabelFor(lv){ return "1위"; } /* kk-top-unit-basis */
 function kkUnitTopLabelFor(lv){
   var mine=kkGrade(), lg=kkLevelGrade(lv);
   return (mine&&lg&&mine!==lg)?kkGradeName(mine)+" 최고":"1위";
 }
 function kkGradeFilterFor(lv){ if(KK_GRADE_RULE==="none") return ""; var g=kkTopGradeFor(lv); return g?"&player_grade=eq."+g:""; }
-function kkTopKeyFor(){ return KK_SUBJECT+"|overall"; }
+function kkTopKeyFor(){ return KK_SUBJECT+"|unit|"+kkUnitName(); }
 function kkTopLine(){
   if(!state.level) return "";
   var label=kkTopLabelFor(state.level);
@@ -988,7 +988,9 @@ function kkTopLine(){
 function fetchTop(){
   if(!state.level) return Promise.resolve();
   var key=kkTopKeyFor(), levelId=state.level.id, unitName=kkUnitName();
-  var base="subject=eq."+KK_SUBJECT; /* kk-top-overall: 등급/학년 무관 전체 최고 */
+  var aliasRev={"알파벳 대문자·소문자":["알파벳 대문자·소문자","알파벳 짝"],"인사하기":["인사하기","인사말"]};
+  var units=aliasRev[unitName]||[unitName];
+  var base="subject=eq."+KK_SUBJECT+(unitName&&unitName!=="전체"?"&unit=in.("+units.map(function(u){return "\""+u+"\"";}).join(",")+")":""); /* kk-top-unit-basis: 단원명 기준 등급 무관, 목록과 동일 */
   return sbFetch("scores?select=nickname,score&"+base+"&order=score.desc,streak.desc,updated_at.asc&limit=1")
     .then(function(r){ return r.ok?r.json():Promise.reject(new Error("top")); })
     .then(function(rows){
@@ -1023,12 +1025,12 @@ function kkPaintUnitRanks(){
       var mine=kkMyBestFor(lv.id,unitName);
       var top=kkUnitTops[lv.id+"|"+unitName];
       var parts=[];
-      if(mine>0) parts.push("내 최고 "+fmt(mine)+"점");
-      if(top) parts.push(kkUnitTopLabelFor(lv)+" "+fmt(top.score)+"점 ("+top.nickname+")");
+      if(top) parts.push("🥇 1위 "+fmt(top.score)+"점 ("+top.nickname+")");
+      if(mine>0) parts.push("🏆 내 최고 "+fmt(mine)+"점");
       var em=span.querySelector(".unit-rank");
       if(!parts.length){ if(em) em.remove(); return; }
       if(!em){ em=document.createElement("em"); em.className="unit-rank"; span.appendChild(em); }
-      em.textContent=parts.join(" · ");
+      em.textContent=parts.join("\n"); /* kk-unit-two-lines */
     }catch(e){}
   });
 }
@@ -1057,7 +1059,7 @@ function kkLoadUnitTops(){
     +".best-banner .rank-top{opacity:.92}"
     +".best-banner .rank-btn{white-space:nowrap}"
     +".unit span{flex-wrap:wrap}"
-    +".unit .unit-rank{flex-basis:100%;font-style:normal;font-size:12px;font-weight:600;color:#667998;line-height:1.35;overflow-wrap:anywhere}";
+    +".unit .unit-rank{flex-basis:100%;font-style:normal;font-size:12px;font-weight:600;color:#667998;line-height:1.45;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}";
   document.head.appendChild(st);
   setTimeout(function(){ kkPaintUnitRanks(); kkLoadUnitTops(); },0);
   ["backBtn","changeBtn"].forEach(function(bid){
